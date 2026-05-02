@@ -26,7 +26,7 @@ function computePriorityScore(notification) {
   return typeScore * 0.7 + recencyScore * 0.3;
 }
 
-// Min-Heap to maintain top N efficiently
+
 class MinHeap {
   constructor(n) {
     this.n = n;
@@ -65,14 +65,3 @@ async function getTopNNotifications(n = 10) {
   return top;
 }
 
-// Main
-(async () => {
-  const topNotifications = await getTopNNotifications(10);
-
-  console.log('\n====== TOP 10 PRIORITY NOTIFICATIONS ======');
-  topNotifications.forEach((n, i) => {
-    console.log(
-      `${i + 1}. [${n.Type}] "${n.Message}" | Score: ${n.score.toFixed(4)} | ${n.Timestamp}`
-    );
-  });
-})();
